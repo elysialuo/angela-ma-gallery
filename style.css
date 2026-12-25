@@ -1,0 +1,70 @@
+:root {
+  --bg: #faf8f4; --ink: #1f1d1a; --muted: #6f6a62; --line: #e4dfd6;
+  --accent: #8a5a3b; --card: #fff;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+header.site { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.brand { font: 600 1.6rem/1 var(--serif); text-decoration: none; letter-spacing: .02em; }
+nav a { margin-left: 1.5rem; text-decoration: none; color: var(--muted); font-size: .95rem; }
+nav a:hover, nav a.active { color: var(--ink); }
+nav a:first-child { margin-left: 0; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 2.5rem clamp(1rem, 4vw, 3rem) 4rem; }
+h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.15; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 .5rem; }
+h2 { font-size: 2rem; margin: 3rem 0 1.25rem; }
+.lead { color: var(--muted); font-size: 1.15rem; max-width: 40rem; }
+
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.hero img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+
+.btn { display: inline-block; padding: .75rem 1.4rem; border: 1px solid var(--ink); background: var(--ink);
+  color: #fff; text-decoration: none; font-size: .95rem; cursor: pointer; border-radius: 2px; }
+.btn:hover { background: var(--accent); border-color: var(--accent); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff; }
+.btn[aria-disabled="true"] { background: var(--line); border-color: var(--line); color: var(--muted); pointer-events: none; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2rem; }
+.art { cursor: zoom-in; background: none; border: 0; padding: 0; text-align: left; font: inherit; color: inherit; }
+.art img { width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: opacity .2s; }
+.art:hover img { opacity: .85; }
+.caption { margin-top: .6rem; }
+.caption strong { font: 500 1.15rem var(--serif); display: block; }
+.caption span { color: var(--muted); font-size: .85rem; }
+
+.product { background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.product img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.product .body { padding: 1rem 1.1rem 1.25rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+.product h3 { font: 500 1.2rem var(--serif); margin: 0; }
+.product p { margin: 0; color: var(--muted); font-size: .9rem; flex: 1; }
+.price { font-weight: 600; font-size: 1.05rem; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: .6rem; }
+
+.notice { background: #f1ece3; border-left: 3px solid var(--accent); padding: 1rem 1.25rem; font-size: .9rem; color: var(--muted); margin: 1.5rem 0 2rem; }
+.secure { display: flex; gap: .5rem; align-items: center; color: var(--muted); font-size: .85rem; margin-top: 2.5rem; }
+
+dialog { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
+dialog::backdrop { background: rgba(20, 18, 16, .88); }
+dialog img { max-height: 80vh; width: auto; margin: 0 auto; }
+dialog .info { color: #eee; text-align: center; padding: .75rem; }
+dialog .close { position: fixed; top: 1rem; right: 1.25rem; background: none; border: 0; color: #fff; font-size: 2rem; cursor: pointer; }
+
+.about { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+form.contact { display: grid; gap: .75rem; max-width: 32rem; }
+form.contact input, form.contact textarea { font: inherit; padding: .7rem; border: 1px solid var(--line); background: #fff; }
+
+footer.site { border-top: 1px solid var(--line); padding: 2rem clamp(1rem, 4vw, 3rem); color: var(--muted); font-size: .85rem;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+footer a { margin-right: 1rem; }
+
+.art img { object-fit: contain; background: #f1ece3; }
