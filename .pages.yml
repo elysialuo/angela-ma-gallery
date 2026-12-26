@@ -30,6 +30,16 @@ content:
         type: string
         required: true
         options: { maxlength: 80 }
+      - name: kind
+        label: 類別
+        description: 決定這幅畫放在 Works 頁的哪一部分。
+        type: select
+        required: true
+        default: watercolour
+        options:
+          values:
+            - { value: paper, label: 剪紙（Paper collage） }
+            - { value: watercolour, label: 水彩（Watercolour） }
       - name: medium
         label: 材料和年份
         description: 例如：Watercolour, 2023
