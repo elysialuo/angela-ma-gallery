@@ -1,0 +1,65 @@
+[
+  {
+    "image": "images/paintings/voyage.jpg",
+    "title": "Voyage (Immanuel)",
+    "medium": "Paper collage and watercolour, 2023",
+    "verse": "Immanuel, which means, God with us.",
+    "ref": "Matthew 1:23",
+    "front": true,
+    "view": "auto"
+  },
+  {
+    "image": "images/paintings/pink-lily.jpg",
+    "title": "Pink Lily",
+    "medium": "Watercolour, 2022",
+    "verse": "Hide us in his home.",
+    "ref": "Psalm 27:5",
+    "front": true,
+    "view": "auto"
+  },
+  {
+    "image": "images/paintings/yellow-field.jpg",
+    "title": "Yellow Field",
+    "medium": "Paper collage and watercolour, 2021",
+    "verse": "Let the morning bring me word of your unfailing love.",
+    "ref": "Psalm 143:8",
+    "front": true,
+    "view": "auto"
+  },
+  {
+    "image": "images/paintings/st-neots-garden-3.jpg",
+    "title": "St. Neots Garden III",
+    "medium": "Watercolour, 2023",
+    "verse": "He will watch over your life!",
+    "ref": "Psalm 121:7",
+    "front": true,
+    "view": "auto"
+  },
+  {
+    "image": "images/paintings/st-neots-garden.jpg",
+    "title": "St. Neots Garden",
+    "medium": "Watercolour, 2023",
+    "verse": "I will give you every place where you set foot!",
+    "ref": "Joshua 1:3",
+    "front": true,
+    "view": "auto"
+  },
+  {
+    "image": "images/paintings/flower-dec.jpg",
+    "title": "Flower Dec",
+    "medium": "Watercolour",
+    "verse": "",
+    "ref": "",
+    "front": true,
+    "view": "auto"
+  },
+  {
+    "image": "images/paintings/st-neots-garden-2.jpg",
+    "title": "St. Neots Garden II",
+    "medium": "Watercolour, 2023",
+    "verse": "",
+    "ref": "",
+    "front": false,
+    "view": "auto"
+  }
+]

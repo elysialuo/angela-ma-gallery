@@ -1,0 +1,29 @@
+# When Angela uploads a big photo, replace it with a smaller copy and publish again.
+name: Shrink big photos
+on:
+  push:
+    branches: [main]
+    paths: ["images/paintings/**"]
+permissions:
+  contents: write
+  pages: write
+concurrency: shrink-photos
+jobs:
+  shrink:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip install --quiet pillow==13.0.0
+      - run: python .github/scripts/shrink.py
+      - name: Save and publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git add images/paintings
+          if git diff --cached --quiet; then echo "Nothing to shrink"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Shrink big photos"
+          for try in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; [ $try = 3 ] && exit 1; sleep 3; done
+          # a push made with this token does not republish the site by itself
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

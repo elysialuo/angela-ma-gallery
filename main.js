@@ -1,25 +1,69 @@
-{
-  // pos: which part stays in view when the screen crops it (across, down). phone: the same for phones
-  const works = [
-    { t: "Voyage (Immanuel)", m: "Paper collage and watercolour, 2023", img: "voyage", r: 1568/1582, pos: "50% 5%", v: "Immanuel, which means, God with us.", ref: "Matthew 1:23" },
-    { t: "Pink Lily", m: "Watercolour, 2022", img: "pink-lily", r: 1155/1600, pos: "50% 37%", phone: "50% 72%", v: "Hide us in his home.", ref: "Psalm 27:5" },
-    { t: "Yellow Field", m: "Paper collage and watercolour, 2021", img: "yellow-field", r: 1600/1228, pos: "0% 1%", v: "Let the morning bring me word of your unfailing love.", ref: "Psalm 143:8" },
-    { t: "St. Neots Garden III", m: "Watercolour, 2023", img: "st-neots-garden-3", r: 1600/1307, pos: "100% 14%", v: "He will watch over your life!", ref: "Psalm 121:7" },
-    { t: "St. Neots Garden", m: "Watercolour, 2023", img: "st-neots-garden", r: 1600/1346, pos: "100% 3%", v: "I will give you every place where you set foot!", ref: "Joshua 1:3" },
-    { t: "Flower Dec", m: "Watercolour", img: "flower-dec", r: 1600/1131, pos: "50% 42%", v: "", ref: "" },
-  ];
-  // in the list of works, not in the slideshow
-  const more = [{ t: "St. Neots Garden II", m: "Watercolour, 2023", img: "st-neots-garden-2", r: 1578/1276 }];
-  const all = [...works, ...more];
+(async () => {
+  // The artworks and texts live in data/, where Angela edits them through Pages CMS (.pages.yml).
+  // no-cache: ask the server every time, so a saved change shows on the next visit
+  const load = (file) => fetch(`data/${file}.json`, { cache: "no-cache" }).then((r) => r.ok ? r.json() : Promise.reject(new Error(file)));
+  const texts = load("texts").catch(() => ({}));
+  const list = await load("works").catch(() => []);
+
+  // Hand-chosen crops for the front page, by picture: which part stays in view (across, down). phone: the same for phones.
+  // r is the shape (width / height), so the works page can lay itself out before the pictures arrive.
+  const crops = {
+    "voyage.jpg": { r: 1568/1582, pos: "50% 5%" },
+    "pink-lily.jpg": { r: 1155/1600, pos: "50% 37%", phone: "50% 72%" },
+    "yellow-field.jpg": { r: 1600/1228, pos: "0% 1%" },
+    "st-neots-garden-3.jpg": { r: 1600/1307, pos: "100% 14%" },
+    "st-neots-garden.jpg": { r: 1600/1346, pos: "100% 3%" },
+    "flower-dec.jpg": { r: 1600/1131, pos: "50% 42%" },
+    "st-neots-garden-2.jpg": { r: 1578/1276, pos: "50% 50%" },
+  };
+  const places = { top: "50% 0%", middle: "50% 50%", bottom: "50% 100%" };
+  const all = list.filter((w) => w && w.image).map((w) => {
+    const known = crops[w.image.split("/").pop()] || {};
+    // "auto": the hand-chosen crop, or the whole painting when there is none, so that no handwriting is cut off
+    const crop = places[w.view] ? { pos: places[w.view] } : w.view !== "whole" && known.pos ? known : null;
+    return { t: w.title || "", m: w.medium || "", v: w.verse || "", ref: w.ref || "", src: w.image.replace(/^\//, ""), front: w.front, r: known.r || 1.25, crop };
+  });
+  const chosen = all.filter((w) => w.front);
+  let works = chosen.length ? chosen : all;
 
   const $ = (id) => document.getElementById(id);
   const hero = $("top"), stage = $("stage"), panel = $("panel"), rows = $("rows"), dlg = $("whole");
-  const picture = (w, extra = "") => `<img src="images/${w.img}.jpg" alt="${w.t}, ${w.m}" ${extra}>`;
-  stage.innerHTML = works.map((w) => picture(w, `style="--pos:${w.pos};${w.phone ? `--phone:${w.phone}` : ""}"`)).join("");
-  const slides = [...stage.children];
-  rows.innerHTML = all.map((w) => `<button style="--r:${w.r.toFixed(3)}">${picture(w, 'loading="lazy"')}${w.t}<span>${w.m}</span></button>`).join("");
+  const caption = (w, joint) => [w.t, w.m].filter(Boolean).join(joint);
+  function picture(w) {
+    const img = new Image();
+    img.alt = caption(w, ", ");
+    return img;
+  }
+  let slides = works.map((w) => {
+    const img = picture(w);
+    if (w.crop) { img.style.setProperty("--pos", w.crop.pos); if (w.crop.phone) img.style.setProperty("--phone", w.crop.phone); }
+    else img.className = "whole";
+    // a picture that is missing or broken drops out of the slideshow
+    img.onerror = () => {
+      const k = slides.indexOf(img);
+      if (k < 0 || slides.length === 1) return;
+      img.remove(); slides.splice(k, 1); works = works.filter((_, n) => n !== k);
+      if (k < i) i--;
+      show(i);
+    };
+    img.src = w.src;
+    return img;
+  });
+  stage.append(...slides);
+  rows.append(...all.map((w) => {
+    const b = document.createElement("button"), img = picture(w), m = document.createElement("span");
+    b.style.setProperty("--r", w.r.toFixed(3));
+    img.loading = "lazy";
+    img.onload = () => { const r = img.naturalWidth / img.naturalHeight; if (Math.abs(r - w.r) > .01) b.style.setProperty("--r", r.toFixed(3)); };
+    img.onerror = () => { b.hidden = true; };
+    img.src = w.src;
+    m.textContent = w.m;
+    b.append(img, w.t, m);
+    b.onclick = () => open(w);
+    return b;
+  }));
 
-  let i = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, timer, swap;
+  let i = 0, pace = 8000, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, timer, swap;
   function words() {
     const w = works[i];
     $("line").textContent = w.v;
@@ -38,7 +82,7 @@
   function wait() {
     clearTimeout(timer);
     // hold still while someone is reading further down the page
-    if (playing) timer = setTimeout(() => (document.hidden || scrollY > innerHeight * .4 || document.body.classList.contains("on-works") || dlg.open) ? wait() : show(i + 1), 8000);
+    if (playing) timer = setTimeout(() => (document.hidden || scrollY > innerHeight * .4 || document.body.classList.contains("on-works") || dlg.open) ? wait() : show(i + 1), pace);
   }
   function setPlaying(on) {
     playing = on;
@@ -60,9 +104,8 @@
   stage.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { swiped = true; turn(dx < 0 ? 1 : -1); } });
 
   function open(w) {
-    $("big").src = `images/${w.img}.jpg`; $("big").alt = w.t; $("bigcap").textContent = `${w.t}. ${w.m}`; dlg.showModal();
+    $("big").src = w.src; $("big").alt = w.t; $("bigcap").textContent = caption(w, ". "); dlg.showModal();
   }
-  [...rows.children].forEach((b, k) => b.addEventListener("click", () => open(all[k])));
   stage.addEventListener("click", () => { if (!swiped) open(works[i]); });
   $("shut").onclick = () => dlg.close();
 
@@ -79,6 +122,24 @@
   }));
   addEventListener("popstate", () => go(location.hash.slice(1)));
 
-  show(0); clearTimeout(swap); words(); setPlaying(playing);
+  if (works.length) { show(0); clearTimeout(swap); words(); setPlaying(playing); }
+
+  // the texts for About, h.land and Contact; each line becomes a paragraph
+  const t = await texts;
+  pace = (Number(t.seconds) || 8) * 1000;
+  for (const id of ["about", "hland", "contact"]) {
+    const box = $(`${id}-text`);
+    if (typeof t[id] !== "string") continue;
+    box.replaceChildren(...t[id].split(/\n+/).filter((l) => l.trim()).map((l) => {
+      const p = document.createElement("p");
+      p.textContent = l.trim().replace("Angela @ h.land", "Angela\u00a0@\u00a0h.land"); // her signature stays on one line
+      return p;
+    }));
+  }
+  if (t.email) {
+    const p = document.createElement("p"), a = document.createElement("a");
+    a.href = `mailto:${t.email.trim()}`; a.textContent = t.email.trim();
+    p.append(a); $("contact-text").append(p);
+  }
   if (location.hash) go(location.hash.slice(1));
-}
+})();
