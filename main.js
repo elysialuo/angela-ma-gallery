@@ -76,7 +76,11 @@
     for (const p of parts) { p.row.hidden = p.b !== b; p.b.ariaPressed = p.b === b; }
   }
   rows.append(...parts.map((p) => p.row));
-  if (parts.length > 1) $("kinds").append(...parts.map((p) => p.b));
+  if (parts.length > 1) {
+    const line = document.createElement("span");
+    line.textContent = "|"; line.ariaHidden = "true";
+    $("kinds").append(parts[0].b, line, parts[1].b);
+  }
   if (parts.length) pick(parts[0].b);
 
   let i = 0, pace = 8000, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, timer, swap;
