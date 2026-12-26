@@ -66,7 +66,7 @@
   const kinds = [["Paper collage", all.filter((w) => w.paper)], ["Watercolour", all.filter((w) => !w.paper)]].filter(([, group]) => group.length);
   const parts = kinds.map(([name, group]) => {
     const row = document.createElement("div"), b = document.createElement("button");
-    row.className = group.length < 4 ? "rows few" : "rows";
+    row.className = "rows";
     row.append(...group.map(tile));
     b.textContent = name;
     b.onclick = () => pick(b);
