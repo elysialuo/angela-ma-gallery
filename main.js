@@ -68,7 +68,9 @@
     const row = document.createElement("div"), b = document.createElement("button");
     row.className = "rows";
     row.append(...group.map(tile));
-    b.textContent = name;
+    const word = new Image();
+    word.src = `images/cut-${name.toLowerCase().replace(" ", "-")}.png`; word.alt = name; word.className = "cut";
+    b.append(word);
     b.onclick = () => pick(b);
     return { row, b };
   });
@@ -78,7 +80,6 @@
   rows.append(...parts.map((p) => p.row));
   if (parts.length > 1) {
     const line = document.createElement("span");
-    line.textContent = "|"; line.ariaHidden = "true";
     $("kinds").append(parts[0].b, line, parts[1].b);
   }
   if (parts.length) pick(parts[0].b);

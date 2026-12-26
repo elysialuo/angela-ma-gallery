@@ -59,15 +59,17 @@ section a { color: var(--ink); }
 #works { display: none; padding: 2.5rem var(--pad) 0; }
 .on-works #works { display: block; }
 .on-works #home { display: none; }
-/* Works > Paper collage | Watercolour, all on one line */
-.title { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.6rem; }
+/* Works > Paper collage | Watercolour, all in cut paper, on one centre line */
+.title { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.6rem; --blue: #2a4a9c; --cap: .72rem; }
 #works .title h1 { margin: 0; }
-#kinds { display: flex; align-items: center; gap: .7rem; font-size: .85rem; color: var(--quiet); }
-#kinds:not(:empty)::before { content: "\203A" / ""; margin-right: .2rem; font-size: 1.1rem; }
-#kinds span { opacity: .45; }
-#kinds button { min-height: 44px; }
-#kinds button:hover { color: var(--ink); }
-#kinds button[aria-pressed="true"] { color: var(--ink); text-decoration: underline 1px; text-underline-offset: .4em; }
+#kinds { display: flex; align-items: center; gap: .75rem; }
+/* the arrow and the line are drawn, so that they sit exactly in the middle */
+#kinds:not(:empty)::before { content: ""; width: .36rem; height: .36rem; margin-right: .25rem; border: solid var(--blue); border-width: 1.5px 1.5px 0 0; rotate: 45deg; }
+#kinds span { width: 1px; height: var(--cap); background: var(--blue); opacity: .45; }
+#kinds button { min-height: 44px; display: flex; align-items: center; }
+/* these pictures are a third taller than their capitals, to make room for p and g */
+#kinds .cut { height: calc(var(--cap) * 4 / 3); margin-bottom: calc(var(--cap) / -3); opacity: .4; transition: opacity .25s; }
+#kinds button:hover .cut, #kinds button[aria-pressed="true"] .cut { opacity: 1; }
 /* an even grid: every work gets the same space and is shown whole, centred, standing on the same line */
 .rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.8rem 2.4rem; }
 .rows[hidden] { display: none; }
@@ -96,8 +98,8 @@ dialog button { min-height: 44px; padding: 0 .5rem; text-decoration: underline; 
   .piece { max-width: 19rem; justify-self: end; }
   .piece.small { max-width: 10rem; }
   h1 .cut, h2 .cut { height: 1.4rem; }
-  .title { gap: .6rem; }
-  #kinds { gap: .5rem; font-size: .8rem; }
+  .title { gap: .6rem; --cap: .62rem; }
+  #kinds { gap: .55rem; }
   .rows { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
   /* one below the other: no empty space above the wide ones, and the upright ones are no taller than the screen is wide */
   .rows img { aspect-ratio: var(--r); width: min(100%, calc(var(--r) * 100%)); }
