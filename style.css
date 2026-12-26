@@ -60,11 +60,18 @@ section a { color: var(--ink); }
 .on-works #works { display: block; }
 .on-works #home { display: none; }
 #works h1 { margin-bottom: 1.4rem; }
-#works h2 { margin: 0 0 1rem; font-size: 1.05rem; font-weight: 400; }
-#works .rows + h2 { margin-top: 3.6rem; }
+/* the switch between paper collage and watercolour */
+#kinds { display: flex; gap: 2.2rem; margin: 2.2rem 0 2.6rem; }
+#kinds button { min-height: 44px; font-size: 1.15rem; color: var(--quiet); }
+#kinds button:hover { color: var(--ink); }
+#kinds button[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -3px var(--ink); }
 .rows { display: flex; flex-wrap: wrap; gap: 1.8rem 1.4rem; }
+.rows[hidden] { display: none; }
 .rows::after { content: ""; flex: 1e4 1 0; }
 .rows button { flex: calc(var(--r) * 100) 1 calc(var(--r) * 17rem); text-align: left; cursor: zoom-in; font-size: .82rem; line-height: 1.45; }
+/* two or three works fill the width; a single one stays a comfortable size */
+.few:has(button:nth-child(2))::after { content: none; }
+.few button:only-child { flex-basis: calc(var(--r) * 28rem); }
 .rows img { width: 100%; height: auto; aspect-ratio: var(--r); margin-bottom: .5rem; }
 .rows span { display: block; color: var(--quiet); }
 footer { padding: 4rem var(--pad) 1.6rem; font-size: .82rem; color: var(--quiet); }

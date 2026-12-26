@@ -62,15 +62,22 @@
     b.onclick = () => open(w);
     return b;
   };
-  // the works page has one part for each kind, in the order of the list; an empty part is left out
-  for (const [name, group] of [["Paper collage", all.filter((w) => w.paper)], ["Watercolour", all.filter((w) => !w.paper)]]) {
-    if (!group.length) continue;
-    const title = document.createElement("h2"), row = document.createElement("div");
-    title.textContent = name;
-    row.className = "rows";
+  // the works page shows one kind at a time, with a button for each; no buttons when there is only one kind
+  const kinds = [["Paper collage", all.filter((w) => w.paper)], ["Watercolour", all.filter((w) => !w.paper)]].filter(([, group]) => group.length);
+  const parts = kinds.map(([name, group]) => {
+    const row = document.createElement("div"), b = document.createElement("button");
+    row.className = group.length < 4 ? "rows few" : "rows";
     row.append(...group.map(tile));
-    rows.append(title, row);
+    b.textContent = name;
+    b.onclick = () => pick(b);
+    return { row, b };
+  });
+  function pick(b) {
+    for (const p of parts) { p.row.hidden = p.b !== b; p.b.ariaPressed = p.b === b; }
   }
+  rows.append(...parts.map((p) => p.row));
+  if (parts.length > 1) $("kinds").append(...parts.map((p) => p.b));
+  if (parts.length) pick(parts[0].b);
 
   let i = 0, pace = 8000, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, timer, swap;
   function words() {
