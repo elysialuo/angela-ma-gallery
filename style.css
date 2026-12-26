@@ -60,12 +60,11 @@ section a { color: var(--ink); }
 .on-works #works { display: block; }
 .on-works #home { display: none; }
 /* Works > Paper collage | Watercolour, all in cut paper, on one centre line */
-.title { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.6rem; --blue: #2a4a9c; --cap: .72rem; }
+.title { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.6rem; --cap: .72rem; }
 #works .title h1 { margin: 0; }
 #kinds { display: flex; align-items: center; gap: .75rem; }
-/* the arrow and the line are drawn, so that they sit exactly in the middle */
-#kinds:not(:empty)::before { content: ""; width: .36rem; height: .36rem; margin-right: .25rem; border: solid var(--blue); border-width: 1.5px 1.5px 0 0; rotate: 45deg; }
-#kinds span { width: 1px; height: var(--cap); background: var(--blue); opacity: .45; }
+#kinds .arrow { height: .62rem; margin-right: .15rem; }
+#kinds .line { height: calc(var(--cap) * 1.15); }
 #kinds button { min-height: 44px; display: flex; align-items: center; }
 /* these pictures are a third taller than their capitals, to make room for p and g */
 #kinds .cut { height: calc(var(--cap) * 4 / 3); margin-bottom: calc(var(--cap) / -3); opacity: .4; transition: opacity .25s; }

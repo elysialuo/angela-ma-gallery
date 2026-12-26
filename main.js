@@ -79,8 +79,8 @@
   }
   rows.append(...parts.map((p) => p.row));
   if (parts.length > 1) {
-    const line = document.createElement("span");
-    $("kinds").append(parts[0].b, line, parts[1].b);
+    const mark = (name) => { const img = new Image(); img.src = `images/cut-${name}.png`; img.alt = ""; img.className = name; return img; };
+    $("kinds").append(mark("arrow"), parts[0].b, mark("line"), parts[1].b);
   }
   if (parts.length) pick(parts[0].b);
 
