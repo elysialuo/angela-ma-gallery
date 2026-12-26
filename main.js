@@ -21,7 +21,7 @@
     const known = crops[w.image.split("/").pop()] || {};
     // "auto": the hand-chosen crop, or the whole painting when there is none, so that no handwriting is cut off
     const crop = places[w.view] ? { pos: places[w.view] } : w.view !== "whole" && known.pos ? known : null;
-    return { t: w.title || "", m: w.medium || "", v: w.verse || "", ref: w.ref || "", src: w.image.replace(/^\//, ""), front: w.front, r: known.r || 1.25, crop };
+    return { t: w.title || "", m: w.medium || "", v: w.verse || "", ref: w.ref || "", paper: w.kind ? w.kind === "paper" : /collage|paper/i.test(w.medium || ""), src: w.image.replace(/^\//, ""), front: w.front, r: known.r || 1.25, crop };
   });
   const chosen = all.filter((w) => w.front);
   let works = chosen.length ? chosen : all;
@@ -50,7 +50,7 @@
     return img;
   });
   stage.append(...slides);
-  rows.append(...all.map((w) => {
+  const tile = (w) => {
     const b = document.createElement("button"), img = picture(w), m = document.createElement("span");
     b.style.setProperty("--r", w.r.toFixed(3));
     img.loading = "lazy";
@@ -61,7 +61,16 @@
     b.append(img, w.t, m);
     b.onclick = () => open(w);
     return b;
-  }));
+  };
+  // the works page has one part for each kind, in the order of the list; an empty part is left out
+  for (const [name, group] of [["Paper collage", all.filter((w) => w.paper)], ["Watercolour", all.filter((w) => !w.paper)]]) {
+    if (!group.length) continue;
+    const title = document.createElement("h2"), row = document.createElement("div");
+    title.textContent = name;
+    row.className = "rows";
+    row.append(...group.map(tile));
+    rows.append(title, row);
+  }
 
   let i = 0, pace = 8000, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, timer, swap;
   function words() {

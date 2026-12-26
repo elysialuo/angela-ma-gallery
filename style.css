@@ -60,6 +60,8 @@ section a { color: var(--ink); }
 .on-works #works { display: block; }
 .on-works #home { display: none; }
 #works h1 { margin-bottom: 1.4rem; }
+#works h2 { margin: 0 0 1rem; font-size: 1.05rem; font-weight: 400; }
+#works .rows + h2 { margin-top: 3.6rem; }
 .rows { display: flex; flex-wrap: wrap; gap: 1.8rem 1.4rem; }
 .rows::after { content: ""; flex: 1e4 1 0; }
 .rows button { flex: calc(var(--r) * 100) 1 calc(var(--r) * 17rem); text-align: left; cursor: zoom-in; font-size: .82rem; line-height: 1.45; }

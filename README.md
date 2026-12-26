@@ -2,7 +2,7 @@
 
 Plain HTML, CSS and JavaScript. No framework and no build step. To see it on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000 (opening `index.html` directly does not load the artworks). GitHub Pages serves the `main` branch at https://elysialuo.github.io/angela-ma-gallery/.
 
-- `data/works.json`: the artworks, in the order they appear. The first one with `front: true` opens the slideshow.
+- `data/works.json`: the artworks, in the order they appear. `kind` (`paper` or `watercolour`) picks the part of the works page. The first one with `front: true` opens the slideshow.
 - `data/texts.json`: the texts for About, h.land and Contact, and the speed of the slideshow.
 - `index.html`: the page. Works is a view of the same page (`#works`). It holds a copy of the texts for when `data/` cannot load.
 - `main.js`: draws the page from `data/`. The hand-chosen crops for the front page are at the top, by picture name.
