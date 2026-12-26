@@ -1,8 +1,45 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title></title><meta name="description" content="Angela Ma, artist in Hong Kong. Paintings and works on paper. Founder of h.land.">
+<title>Angela Ma, watercolours and paper collages</title>
+<meta name="description" content="Watercolours and paper collages by Angela Ma, often with a handwritten Bible verse. Founder of h.land.">
+<link rel="canonical" href="https://elysialuo.github.io/angela-ma-gallery/">
+<link rel="icon" type="image/png" href="images/icon.png">
+<meta property="og:title" content="Angela Ma, watercolours and paper collages">
+<meta property="og:description" content="Watercolours and paper collages by Angela Ma, often with a handwritten Bible verse. Founder of h.land.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elysialuo.github.io/angela-ma-gallery/">
+<meta property="og:image" content="https://elysialuo.github.io/angela-ma-gallery/images/voyage.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400&display=swap">
 <link rel="stylesheet" href="style.css"></head>
-<body data-page="home"><main>
-<section class="hero"><div><h1 data-name></h1><p class="lead" data-tagline></p><p><a class="btn" href="gallery.html">View gallery</a> <a class="btn ghost" href="about.html">About</a></p></div><img id="hero-img"></section>
-<h2>Recent work</h2><div class="grid" id="gallery"></div>
-</main><script src="data.js"></script><script src="main.js"></script></body></html>
+<body>
+<header><a class="name" href="#top" aria-label="Angela Ma"><img src="images/cut-name.png" alt="" class="cut"></a>
+  <nav><a href="#works" aria-label="Works"><img src="images/cut-works.png" alt="" class="cut"></a><a href="#about" aria-label="About"><img src="images/cut-about.png" alt="" class="cut"></a><a href="#hland" aria-label="h.land"><img src="images/cut-hland.png" alt="" class="cut"></a><a href="#contact" aria-label="Contact"><img src="images/cut-contact.png" alt="" class="cut"></a></nav></header>
+<main id="home">
+<div class="hero" id="top">
+  <div class="stage" id="stage"></div>
+  <div class="panel" id="panel">
+    <p class="verse"><span id="line"></span><span id="ref"></span></p>
+    <p id="work"></p>
+    <div class="controls">
+      <button id="prev" aria-label="Previous painting"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="count"></span>
+      <button id="next" aria-label="Next painting"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button id="play"></button>
+    </div>
+  </div>
+</div>
+<section id="about"><div><h2><img src="images/cut-about.png" alt="About" class="cut"></h2>
+  <p>Angela Ma paints in watercolour and makes paper collages, often with a handwritten Bible verse as part of the picture.</p></div>
+  <img class="piece" src="images/piece-sun.webp" alt="" width="598" height="286"></section>
+<section id="hland" class="flip"><div><h2><img src="images/cut-hland.png" alt="h.land" class="cut"></h2>
+  <p>Angela is the founder of h.land, a Christian platform. She signs her pictures <span style="white-space:nowrap">“Angela @ h.land”.</span></p><p><a href="https://h.land">Visit h.land</a></p></div>
+  <img class="piece" src="images/piece-boat.webp" alt="" width="741" height="283"></section>
+<section id="contact"><div><h2><img src="images/cut-contact.png" alt="Contact" class="cut"></h2>
+  <p>Contact details are coming soon.</p></div>
+  <img class="piece small" src="images/piece-birds.webp" alt="" width="307" height="251"></section>
+</main>
+<main id="works"><h1><img src="images/cut-works.png" alt="Works" class="cut"></h1><div class="rows" id="rows"></div></main>
+<footer>© 2026 Angela Ma</footer>
+<dialog id="whole"><img id="big" alt=""><div><span id="bigcap"></span><button id="shut">Close</button></div></dialog>
+<script src="main.js"></script>
+</body></html>
