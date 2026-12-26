@@ -1,0 +1,103 @@
+# The editing menus of Pages CMS (https://app.pagescms.org), where Angela manages her site.
+# main.js reads the two files in data/. Every save is a commit on main and goes live by itself.
+media:
+  - name: paintings
+    label: 畫作照片
+    input: images/paintings
+    output: images/paintings
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 20MB
+
+content:
+  - name: works
+    label: 我的畫作
+    icon: PaintBoard
+    type: file
+    path: data/works.json
+    list:
+      min: 1
+      collapsible: { collapsed: true, summary: "{index}. {title}" }
+    operations: { create: false, delete: false }
+    fields:
+      - name: image
+        label: 照片
+        description: 按「上传」選一張照片。可用 JPG、PNG 或 WebP，最大 20 MB，太大的照片會自動縮小。
+        type: image
+        required: true
+      - name: title
+        label: 畫作名稱
+        type: string
+        required: true
+        options: { maxlength: 80 }
+      - name: medium
+        label: 材料和年份
+        description: 例如：Watercolour, 2023
+        type: string
+        options: { maxlength: 100 }
+      - name: verse
+        label: 經文
+        description: 首頁上，畫的下面會顯示這一句。短句最好看，也可以留空。
+        type: string
+        options: { maxlength: 140 }
+      - name: ref
+        label: 經文出處
+        description: 例如：Psalm 27:5
+        type: string
+        options: { maxlength: 40 }
+      - name: front
+        label: 在首頁輪播
+        description: 關掉的話，這幅畫只會出現在 Works 頁。
+        type: boolean
+        default: true
+      - name: view
+        label: 首頁怎樣顯示這幅畫
+        description: 「自動」：已經調好的畫保持原樣，新的畫會完整顯示。其他選項會把畫放大填滿畫面，只留下你選的部分。
+        type: select
+        required: true
+        default: auto
+        options:
+          values:
+            - { value: auto, label: 自動（建議） }
+            - { value: whole, label: 完整顯示整幅畫 }
+            - { value: top, label: 填滿畫面，保留上面 }
+            - { value: middle, label: 填滿畫面，保留中間 }
+            - { value: bottom, label: 填滿畫面，保留下面 }
+
+  - name: texts
+    label: 網頁文字
+    icon: TextFont
+    type: file
+    path: data/texts.json
+    operations: { create: false, delete: false }
+    fields:
+      - name: about
+        label: About（關於我）
+        description: 想分段的話，按 Enter 換行。
+        type: text
+        required: true
+      - name: hland
+        label: h.land
+        type: text
+        required: true
+      - name: contact
+        label: Contact（聯絡）
+        type: text
+        required: true
+      - name: email
+        label: 電郵地址
+        description: 填了就會公開顯示在 Contact 下面。不想公開就留空。
+        type: string
+        pattern:
+          regex: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+          message: 請檢查電郵地址，例如 name@example.com
+      - name: seconds
+        label: 首頁每幅畫停留多久
+        type: select
+        required: true
+        default: "8"
+        options:
+          values:
+            - { value: "5", label: 快（5 秒） }
+            - { value: "8", label: 正常（8 秒） }
+            - { value: "12", label: 慢（12 秒） }
