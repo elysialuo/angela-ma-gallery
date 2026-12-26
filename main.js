@@ -68,7 +68,9 @@
     const row = document.createElement("div"), b = document.createElement("button");
     row.className = "rows";
     row.append(...group.map(tile));
-    b.textContent = name;
+    const word = new Image();
+    word.src = `images/cut-${name.toLowerCase().replace(" ", "-")}.png`; word.alt = name; word.className = "cut";
+    b.append(word);
     b.onclick = () => pick(b);
     return { row, b };
   });
@@ -76,7 +78,10 @@
     for (const p of parts) { p.row.hidden = p.b !== b; p.b.ariaPressed = p.b === b; }
   }
   rows.append(...parts.map((p) => p.row));
-  if (parts.length > 1) $("kinds").append(...parts.map((p) => p.b));
+  if (parts.length > 1) {
+    const mark = (name) => { const img = new Image(); img.src = `images/cut-${name}.png`; img.alt = ""; img.className = name; return img; };
+    $("kinds").append(mark("arrow"), parts[0].b, mark("line"), parts[1].b);
+  }
   if (parts.length) pick(parts[0].b);
 
   let i = 0, pace = 8000, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, timer, swap;

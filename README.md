@@ -19,4 +19,4 @@ A new painting has no hand-chosen crop, so the front page shows it whole. She ca
 
 `.github/workflows/shrink-photos.yml` replaces big photos (over 2400 px or 1.5 MB) with smaller copies after they are uploaded.
 
-"Works", "About" and "Contact" in `cut-*.png` are temporary drawings. Replace them, and the name, with Angela's own cut letters when they are scanned.
+"Works", "About", "Contact", "Paper collage" and "Watercolour" in `cut-*.png` are temporary drawings. Replace them, and the name, with Angela's own cut letters when they are scanned.
